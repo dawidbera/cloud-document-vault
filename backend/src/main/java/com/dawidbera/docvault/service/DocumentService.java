@@ -24,15 +24,18 @@ public class DocumentService {
 
     private final DocumentRepository documentRepository;
     private final DocumentStorageService storageService;
+    private final UploadMetricsPublisher uploadMetricsPublisher;
     private final AwsProperties awsProperties;
 
     public DocumentService(
             DocumentRepository documentRepository,
             DocumentStorageService storageService,
+            UploadMetricsPublisher uploadMetricsPublisher,
             AwsProperties awsProperties
     ) {
         this.documentRepository = documentRepository;
         this.storageService = storageService;
+        this.uploadMetricsPublisher = uploadMetricsPublisher;
         this.awsProperties = awsProperties;
     }
 
@@ -63,6 +66,7 @@ public class DocumentService {
         DocumentEntity saved = documentRepository.save(
                 new DocumentEntity(cleanName, s3Key, contentType, file.getSize(), Instant.now())
         );
+        uploadMetricsPublisher.recordUpload();
         return DocumentResponse.from(saved);
     }
 

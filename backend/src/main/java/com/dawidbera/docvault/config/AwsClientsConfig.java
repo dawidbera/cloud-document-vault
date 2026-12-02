@@ -7,6 +7,7 @@ import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.cloudwatch.CloudWatchClient;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
@@ -63,6 +64,21 @@ public class AwsClientsConfig {
             AwsCredentialsProvider credentialsProvider
     ) {
         var builder = SecretsManagerClient.builder()
+                .region(Region.of(properties.region()))
+                .credentialsProvider(credentialsProvider);
+
+        if (hasText(properties.endpoint())) {
+            builder.endpointOverride(URI.create(properties.endpoint()));
+        }
+        return builder.build();
+    }
+
+    @Bean
+    public CloudWatchClient cloudWatchClient(
+            AwsProperties properties,
+            AwsCredentialsProvider credentialsProvider
+    ) {
+        var builder = CloudWatchClient.builder()
                 .region(Region.of(properties.region()))
                 .credentialsProvider(credentialsProvider);
 
