@@ -1,0 +1,59 @@
+<section class="upload-card" aria-label="Upload document">
+  <div class="upload-header">
+    <div>
+      <h2>Upload Document</h2>
+      <p>Files are stored privately in Amazon S3 and indexed in PostgreSQL.</p>
+    </div>
+  </div>
+
+  <div
+    class="dropzone"
+    [class.dropzone--active]="dragActive"
+    [class.dropzone--disabled]="uploading"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+  >
+    <input
+      #fileInput
+      id="document-file-input"
+      type="file"
+      class="file-input"
+      [disabled]="uploading"
+      (change)="onFileSelected($event)"
+    />
+    <label for="document-file-input" class="dropzone-label">
+      <span class="dropzone-title">
+        {{ dragActive ? 'Drop file to stage for upload' : 'Drag & drop a file here, or click to browse' }}
+      </span>
+      <span class="dropzone-subtitle">Maximum upload size: 25 MB</span>
+    </label>
+  </div>
+
+  @if (selectedFile) {
+    <div class="selected-file">
+      <div class="selected-file-meta">
+        <span class="selected-file-name">{{ selectedFile.name }}</span>
+        <span class="selected-file-size">{{ formatSize(selectedFile.size) }}</span>
+      </div>
+      <div class="selected-file-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="uploading"
+          (click)="clearSelection(fileInput)"
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="uploading"
+          (click)="submitUpload(fileInput)"
+        >
+          {{ uploading ? 'Uploading...' : 'Upload to Vault' }}
+        </button>
+      </div>
+    </div>
+  }
+</section>

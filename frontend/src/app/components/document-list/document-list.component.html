@@ -1,0 +1,63 @@
+<section class="list-card" aria-label="Stored documents">
+  <div class="list-header">
+    <div>
+      <h2>Stored Documents</h2>
+      <p>Click Download to request a short-lived presigned S3 GET URL.</p>
+    </div>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      [disabled]="loading"
+      (click)="onRefresh()"
+    >
+      {{ loading ? 'Refreshing...' : 'Refresh' }}
+    </button>
+  </div>
+
+  @if (loading && documents.length === 0) {
+    <div class="empty-state">Loading documents from vault...</div>
+  } @else if (documents.length === 0) {
+    <div class="empty-state">
+      No documents stored yet. Upload a file above to get started.
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Uploaded</th>
+            <th class="actions-col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (doc of documents; track doc.id) {
+            <tr>
+              <td class="name-cell">
+                <div class="doc-name">{{ doc.name }}</div>
+                <div class="doc-key">{{ doc.s3Key }}</div>
+              </td>
+              <td>
+                <span class="type-badge">{{ doc.contentType }}</span>
+              </td>
+              <td class="nowrap">{{ formatSize(doc.sizeBytes) }}</td>
+              <td class="nowrap">{{ doc.uploadDate | date: 'medium' }}</td>
+              <td class="actions-col">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  [disabled]="downloadingId === doc.id"
+                  (click)="onDownload(doc)"
+                >
+                  {{ downloadingId === doc.id ? 'Generating URL...' : 'Download' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,40 @@
+<div class="page-shell">
+  <header class="vault-header">
+    <div>
+      <span class="vault-eyebrow">AWS S3 + RDS PostgreSQL + Secrets Manager</span>
+      <h1>Cloud-Native Document Vault</h1>
+    </div>
+    <div class="api-pill" title="Configured backend REST API endpoint">
+      API: <code>{{ apiBaseUrl }}</code>
+    </div>
+  </header>
+
+  @if (statusBanner) {
+    <div
+      class="status-banner"
+      [class.status-banner--success]="statusBanner.type === 'success'"
+      [class.status-banner--error]="statusBanner.type === 'error'"
+      role="status"
+    >
+      <span>{{ statusBanner.message }}</span>
+      <button type="button" class="banner-dismiss" aria-label="Dismiss message" (click)="dismissBanner()">
+        Dismiss
+      </button>
+    </div>
+  }
+
+  <main class="vault-content">
+    <app-document-upload
+      [uploading]="uploading"
+      (uploadRequested)="handleUpload($event)"
+    />
+
+    <app-document-list
+      [documents]="documents"
+      [loading]="loading"
+      [downloadingId]="downloadingId"
+      (refreshRequested)="loadDocuments()"
+      (downloadRequested)="handleDownload($event)"
+    />
+  </main>
+</div>
