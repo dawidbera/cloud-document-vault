@@ -5,6 +5,10 @@ A full-stack AWS-native document vault running locally against **LocalStack** an
 > [!NOTE]
 > Database credentials are never hardcoded in `application.properties`. At startup, the Spring Boot backend resolves PostgreSQL connection details dynamically from AWS Secrets Manager (`doc-vault/db-credentials`).
 
+## Demo
+
+![Cloud-Native Document Vault Demo](docs/assets/demo.gif)
+
 ## Architecture
 
 ```mermaid
